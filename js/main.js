@@ -124,6 +124,55 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // 一覧では見出しだけを表示し、選んだXポストをダイアログで読み込む。
+  const xDialog = document.getElementById('x-post-dialog');
+  if (xDialog && typeof xDialog.showModal === 'function') {
+    const title = document.getElementById('x-post-title');
+    const source = document.getElementById('x-post-source');
+    const embed = document.getElementById('x-post-embed');
+
+    document.querySelectorAll('.x-post-card .x-post-open').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+
+        title.textContent = link.closest('.x-post-card').querySelector('.work-title').textContent;
+        source.href = link.href;
+
+        const post = document.createElement('blockquote');
+        post.className = 'twitter-tweet';
+        post.dataset.conversation = 'none';
+        post.dataset.dnt = 'true';
+        post.lang = 'ja';
+        const postLink = document.createElement('a');
+        postLink.href = link.href;
+        postLink.textContent = title.textContent;
+        post.appendChild(postLink);
+        embed.replaceChildren(post);
+        xDialog.showModal();
+        xDialog.scrollTop = 0;
+
+        if (window.twttr?.widgets) {
+          window.twttr.widgets.load(embed);
+        } else if (!document.getElementById('x-widgets')) {
+          const script = document.createElement('script');
+          script.id = 'x-widgets';
+          script.src = 'https://platform.twitter.com/widgets.js';
+          script.async = true;
+          script.addEventListener('load', () => {
+            if (xDialog.open) window.twttr?.widgets?.load(embed);
+          });
+          script.addEventListener('error', () => script.remove());
+          document.body.appendChild(script);
+        }
+      });
+    });
+
+    xDialog.addEventListener('close', () => {
+      if (!xDialog.open) embed.replaceChildren();
+    });
+  }
+
   // --- Works Tabs Feature ---
   const tabBtns = document.querySelectorAll('.tab-btn');
   const tabContents = document.querySelectorAll('.tab-content');
@@ -155,15 +204,6 @@ document.addEventListener('DOMContentLoaded', () => {
           target.hidden = false;
           target.classList.add('active');
 
-          // Xのポストは、掲載タブを開いてから読み込む。
-          if (target.querySelector('blockquote.twitter-tweet') && !document.getElementById('x-widgets')) {
-            const script = document.createElement('script');
-            script.id = 'x-widgets';
-            script.src = 'https://platform.twitter.com/widgets.js';
-            script.async = true;
-            script.addEventListener('error', () => script.remove());
-            document.body.appendChild(script);
-          }
         }
       });
     });
