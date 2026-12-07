@@ -484,13 +484,28 @@ footer {
 
 .x-post-list {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  justify-items: center;
   gap: 1rem;
-  max-width: 550px;
   margin: 2rem auto 0;
 }
 
 .x-post-list .twitter-tweet {
   max-width: 100%;
+}
+
+.x-post-card {
+  width: 100%;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+}
+
+.x-post-card .work-title {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
 }
 
 @keyframes fadeIn {
@@ -534,6 +549,11 @@ footer {
 
 /* Responsive Design */
 @media screen and (max-width: 768px) {
+  .x-post-list {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 550px;
+  }
+
   .achievement-list .award-compact {
     white-space: normal;
   }
