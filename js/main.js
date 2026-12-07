@@ -154,6 +154,16 @@ document.addEventListener('DOMContentLoaded', () => {
         if (target) {
           target.hidden = false;
           target.classList.add('active');
+
+          // Xのポストは、掲載タブを開いてから読み込む。
+          if (target.querySelector('blockquote.twitter-tweet') && !document.getElementById('x-widgets')) {
+            const script = document.createElement('script');
+            script.id = 'x-widgets';
+            script.src = 'https://platform.twitter.com/widgets.js';
+            script.async = true;
+            script.addEventListener('error', () => script.remove());
+            document.body.appendChild(script);
+          }
         }
       });
     });
