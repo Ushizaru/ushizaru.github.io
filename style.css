@@ -510,6 +510,42 @@ footer {
   text-underline-offset: 0.2em;
 }
 
+.x-post-preview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #1a1a1a;
+  text-decoration: none;
+}
+
+.x-post-preview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.x-post-play {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 2rem;
+  background: rgb(0 0 0 / 78%);
+  color: #fff;
+  font-weight: 600;
+}
+
+.x-post-preview:hover .x-post-play,
+.x-post-preview:focus-visible .x-post-play {
+  background: #000;
+}
+
 .x-post-dialog {
   position: fixed;
   margin: auto;
